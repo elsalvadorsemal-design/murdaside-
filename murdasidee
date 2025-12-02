@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <title>Murdaside Shop</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Murdaside Shop</h1>
+    <p>Willkommen im offiziellen Store.</p>
+
+    <div class="login-box">
+        <button onclick="loginDiscord()" class="btn discord">Mit Discord anmelden</button>
+        <button onclick="loginRoblox()" class="btn roblox">Mit Roblox anmelden</button>
+    </div>
+
+    <h2>Produkte</h2>
+
+    <div class="item-card">
+        <h3>Custom Name</h3>
+        <p>Preis: 5€</p>
+        <button onclick="buy('custom_name')" class="btn buy">Kaufen</button>
+    </div>
+
+    <div id="status"></div>
+
+</div>
+
+<script>
+function loginDiscord(){
+    window.location = "/api/discord-login";
+}
+
+function loginRoblox(){
+    window.location = "/api/roblox-login";
+}
+
+function buy(item){
+    document.getElementById("status").innerHTML = "Bitte warten...";
+
+    fetch("/api/payment-create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ item })
+    })
+    .then(res => res.json())
+    .then(data => {
+        window.location = data.url; // Weiterleitung zur Zahlung
+    });
+}
+</script>
+
+</body>
+</html>
